@@ -1,0 +1,66 @@
+/* Legislando Ando: un código anotado de bolsillo. Papel biblia frío, tinta azul negra; el color codifica la parte:
+   bordó la primera (Derecho civil, Constitución y sociedades), azul toga la segunda (contratos, trabajo, profesión, Estado y proceso)
+   y lacre dorado el integral. Spectral para leer y para los títulos (un serif de libro, como los códigos), Instrument Sans para la interfaz. */
+:root {
+  --fondo: #f1f2f5;
+  --superficie: #fbfbfd;
+  --superficie-2: #e3e5ec;
+  --cuadricula: #dfe2ea;
+  --tinta: #191826;
+  --tinta-2: #383748;
+  --tenue: #5d5c6e;
+  --linea: #cdd0da;
+  --ok: #17704a; --ok-suave: #dcefe4;
+  --aviso: #8a5300; --aviso-suave: #f6e8cf;
+  --error: #b3202d; --error-suave: #f9e0e2;
+  --codigo-fondo: #e6e8ee; --codigo-tinta: #1c1b29;
+  --sobre-acento: #fff;
+
+  /* Partes */
+  --p1: #7d1a35; --p1-suave: #f3e1e6;
+  --p2: #1f3f8c; --p2-suave: #e0e7f6;
+  --pi: #8a5d0c; --pi-suave: #f4e9d2;
+  --acento: var(--p1); --acento-suave: var(--p1-suave);
+
+  --f-titulo: 'Spectral', 'Iowan Old Style', Georgia, serif;
+  --f-ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-texto: 'Spectral', 'Iowan Old Style', Georgia, serif;
+  --f-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --t--2: .72rem; --t--1: .85rem; --t-0: 1.0625rem; --t-1: 1.3rem; --t-2: 1.62rem; --t-3: 2.03rem; --t-4: clamp(2rem, 1.45rem + 2.6vw, 2.9rem); --t-5: clamp(2.3rem, 1.4rem + 4.4vw, 4.2rem);
+  --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem; --e-6: 2rem; --e-7: 3rem; --e-8: 4.5rem;
+  --r-1: 3px; --r-2: 6px; --r-3: 10px;
+  --sombra: 0 1px 0 rgba(25, 24, 38, .04), 0 10px 28px -18px rgba(25, 24, 38, .38);
+  --barra: 56px;
+  --dock: 64px;
+  --lateral: 300px;
+  --medida: 64ch;
+  --margen: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --fondo: #121219; --superficie: #1a1a23; --superficie-2: #252531; --cuadricula: #1f1f29; --tinta: #e8e7f0; --tinta-2: #c7c6d4; --tenue: #9493a6; --linea: #31313f;
+    --ok: #4cc38a; --ok-suave: #13281e; --aviso: #eeb14d; --aviso-suave: #2d2412; --error: #ff7b85; --error-suave: #34171c;
+    --codigo-fondo: #0d0d13; --codigo-tinta: #dedde8; --sobre-acento: #121219;
+    --p1: #f08aa5; --p1-suave: #3a1621; --p2: #8fb0ff; --p2-suave: #18244a; --pi: #e9b75a; --pi-suave: #33270f;
+    --sombra: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 30px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --fondo: #121219; --superficie: #1a1a23; --superficie-2: #252531; --cuadricula: #1f1f29; --tinta: #e8e7f0; --tinta-2: #c7c6d4; --tenue: #9493a6; --linea: #31313f;
+  --ok: #4cc38a; --ok-suave: #13281e; --aviso: #eeb14d; --aviso-suave: #2d2412; --error: #ff7b85; --error-suave: #34171c;
+  --codigo-fondo: #0d0d13; --codigo-tinta: #dedde8; --sobre-acento: #121219;
+  --p1: #f08aa5; --p1-suave: #3a1621; --p2: #8fb0ff; --p2-suave: #18244a; --pi: #e9b75a; --pi-suave: #33270f;
+  --sombra: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 30px -16px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+/* El acento sigue a la parte: el de la página (body) o el de cada bloque (data-u) */
+body[data-unit='p2'], [data-u='p2'] { --acento: var(--p2); --acento-suave: var(--p2-suave); }
+body[data-unit='int'], [data-u='int'] { --acento: var(--pi); --acento-suave: var(--pi-suave); }
+[data-u='p1'] { --acento: var(--p1); --acento-suave: var(--p1-suave); }
+
+@media (min-width: 768px) { :root { --margen: 32px; --t-0: 1.1rem; } }
+@media (min-width: 1024px) { :root { --margen: 48px; } }

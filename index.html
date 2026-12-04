@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Legislando Ando</title>
+  <meta name="description" content="Guía de estudio de Legislación (UTN-FRT): el Derecho, personas, bienes, actos jurídicos, Constitución, sociedades, obligaciones, trabajo, ejercicio de la ingeniería, Derecho Administrativo y Procesal, y propiedad intelectual. Con preguntas, respuestas modelo y una calculadora de liquidación final." />
+  <meta name="theme-color" content="#f1f2f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121219" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237d1a35'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='22' font-weight='700' text-anchor='middle' fill='%23fbfbfd'%3E%C2%A7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/armazon.css" />
+  <link rel="stylesheet" href="styles/contenido.css" />
+  <link rel="stylesheet" href="styles/estudio.css" />
+  <link rel="stylesheet" href="styles/laboratorios.css" />
+  <link rel="stylesheet" href="styles/vistas.css" />
+  <link rel="stylesheet" href="styles/animaciones.css" />
+  <script>
+    // Tema guardado antes de pintar, para evitar el parpadeo
+    try { const t = localStorage.getItem('lg-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="src/main.js"></script>
+  <style>
+    /* Volver al hub UTN Ando desde la barra superior, en todas las guías */
+    .ir-hub { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 8px; color: inherit; text-decoration: none; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+    .ir-hub:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+    .ir-hub:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    /* En pantallas muy angostas, el nombre de la guía se achica para dejar lugar al enlace */
+    @media (max-width: 419px) { .barra .marca { min-width: 0; flex-shrink: 1; overflow: hidden; font-size: .95rem; } }
+    @media (max-width: 767px) { .ir-hub { padding: 0; } .ir-hub span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  </style>
+  <!-- GoatCounter (7null8): visitas por ruta sin contar recargas, usuarios nuevos por dispositivo,
+       eventos de estudio (gcEvento), errores de JS y clics hacia otras guías. -->
+  <script>
+    (function () {
+      var guia = location.pathname, cola = [];
+      function enviar(v) { var gc = window.goatcounter; gc.count ? gc.count(v) : cola.push(v); }
+      function unaVez(k) { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (e) {} return true; }
+      window.goatcounter = { no_onload: true };
+      // Una vez por pestaña: así una recarga o un doble clic no duplican, y no se gasta cuota.
+      window.gcEvento = function (tipo, detalle) {
+        var path = tipo + guia + (detalle || '');
+        if (unaVez('gc-ev:' + path)) enviar({ path: path, title: tipo, event: true });
+      };
+      window.gcContar = function () {
+        var gc = window.goatcounter;
+        if (!gc.count) return;
+        while (cola.length) gc.count(cola.shift());
+        var ruta = guia + (location.hash === '#/' ? '' : location.hash);
+        try {
+          if (sessionStorage.getItem('gc-ultima') === ruta) return; // F5, autoactualización o redirección a #/: no es visita nueva
+          sessionStorage.setItem('gc-ultima', ruta);
+          var clave = 'gc-dispositivo:' + guia;
+          if (!localStorage.getItem(clave)) {
+            gc.count({ path: 'usuario-nuevo' + guia, title: 'Usuario nuevo', event: true });
+            localStorage.setItem(clave, '1');
+          }
+        } catch (e) {}
+        gc.count({ path: ruta });
+      };
+      addEventListener('hashchange', window.gcContar);
+      addEventListener('error', function (e) {
+        if (e.message) gcEvento('error', (e.message + ' @ ' + String(e.filename).split('/').pop() + ':' + e.lineno).slice(0, 150));
+      });
+      addEventListener('unhandledrejection', function (e) {
+        gcEvento('error', ('promesa: ' + ((e.reason && e.reason.message) || e.reason)).slice(0, 150));
+      });
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || !/\.github\.io$/.test(a.hostname)) return;
+        if (a.host === location.host && a.pathname.split('/')[1] === guia.split('/')[1]) return; // link interno
+        gcEvento('salida', '→' + a.hostname + a.pathname);
+      });
+    })();
+  </script>
+  <script data-goatcounter="https://7null8.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="gcContar()"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <button class="boton-icono boton-menu" id="botonMenu" type="button" aria-label="Abrir el índice" aria-expanded="false" aria-controls="cajon"></button>
+    <a class="marca" href="#/"><span class="marca-signo" aria-hidden="true">§</span>Legislando Ando</a>
+    <nav class="barra-enlaces" aria-label="Herramientas de estudio" id="barraEnlaces"></nav>
+    <div class="avance" id="avance"></div>
+    <a class="ir-hub" href="https://utn-ando.github.io/" title="Volver a UTN Ando: las guías de todas las materias"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>UTN Ando</span></a>
+    <button class="boton-icono" id="botonTema" type="button" aria-label="Cambiar entre tema claro y oscuro"></button>
+  </header>
+
+  <div class="marco">
+    <nav class="cajon" id="cajon" aria-label="Índice de la materia">
+      <div class="cajon-cabeza">
+        <p>Índice</p>
+        <button class="boton-icono" id="cerrarCajon" type="button" aria-label="Cerrar el índice"></button>
+      </div>
+      <label class="buscar">
+        <span class="sr-only">Buscar un tema</span>
+        <input type="search" id="buscar" placeholder="Buscar: nulidad, art. 245, SRL…" autocomplete="off" />
+      </label>
+      <ul class="herramientas" id="herramientas"></ul>
+      <div id="indice"></div>
+      <a class="hub" href="https://utn-ando.github.io/">Ver las otras materias en UTN Ando</a>
+    </nav>
+    <div class="velo" id="velo" hidden></div>
+    <main id="principal" tabindex="-1">
+      <noscript><p>Esta guía necesita JavaScript para las preguntas y las herramientas.</p></noscript>
+    </main>
+    <aside class="riel" id="riel" aria-label="En esta lección"></aside>
+  </div>
+
+  <nav class="dock" aria-label="Accesos rápidos" id="dock"></nav>
+</body>
+</html>

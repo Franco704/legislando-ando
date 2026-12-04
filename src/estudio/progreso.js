@@ -1,0 +1,47 @@
+// Progreso del alumno, guardado en el navegador (claves lg-*).
+import { almacen } from '../nucleo/almacen.js';
+import { LECCIONES, PREGUNTAS, preguntaPorId, desarrolloPorId, leccionesDe } from '../temario/indice.js';
+
+export const hechas = new Set(almacen.leer('lg-done', []));
+export const respuestas = almacen.leer('lg-answers', {});
+export const mejores = almacen.leer('lg-best', {});
+// Preguntas a desarrollar: true = la sabía, false = para repasar
+export const autoevaluadas = almacen.leer('lg-dev', {});
+
+const oyentes = new Set();
+export const alCambiarProgreso = (fn) => oyentes.add(fn);
+const avisar = () => oyentes.forEach((fn) => fn());
+
+export function alternarHecha(id) {
+  if (!hechas.has(id)) globalThis.gcEvento?.('leccion', id);
+  hechas.has(id) ? hechas.delete(id) : hechas.add(id);
+  almacen.guardar('lg-done', [...hechas]);
+  avisar();
+  return hechas.has(id);
+}
+export function registrar(q, ok) {
+  respuestas[q.id] = { ok, tries: (respuestas[q.id]?.tries || 0) + 1 };
+  almacen.guardar('lg-answers', respuestas);
+  avisar();
+}
+export function autoevaluar(id, ok) {
+  autoevaluadas[id] = ok;
+  almacen.guardar('lg-dev', autoevaluadas);
+  avisar();
+}
+export function guardarMejor(modId, pct) {
+  mejores[modId] = Math.max(mejores[modId] ?? 0, pct);
+  almacen.guardar('lg-best', mejores);
+  avisar();
+}
+
+export const paraRepasar = () => Object.keys(respuestas).filter((id) => preguntaPorId[id] && !respuestas[id].ok);
+export const desarrolloParaRepasar = () => Object.keys(autoevaluadas).filter((id) => desarrolloPorId[id] && autoevaluadas[id] === false);
+export const pendientes = () => paraRepasar().length + desarrolloParaRepasar().length;
+export const hechasDe = (modId) => leccionesDe(modId).filter((l) => hechas.has(l.id)).length;
+export const siguienteLeccion = () => LECCIONES.find((l) => !hechas.has(l.id)) || LECCIONES[0];
+// Porcentaje de aciertos del tema; null hasta tener al menos 3 respuestas
+export function aciertos(modId) {
+  const qs = PREGUNTAS.filter((q) => q.module === modId && respuestas[q.id]);
+  return qs.length < 3 ? null : Math.round((qs.filter((q) => respuestas[q.id].ok).length / qs.length) * 100);
+}
