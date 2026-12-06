@@ -36,6 +36,10 @@ El diseño es *mobile-first* y toma la forma de un código anotado de bolsillo: 
 
 ## También probá
 
+### 1.er año
+
+- [Proyectando Ando](https://franco704.github.io/proyectando-ando/): Álgebra y Geometría Analítica ([repositorio](https://github.com/Franco704/proyectando-ando))
+
 ### 2.º año
 
 - [Integrando Ando](https://franco704.github.io/integrando-ando/): Análisis Matemático II ([repositorio](https://github.com/Franco704/integrando-ando))
